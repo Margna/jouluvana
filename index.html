@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jõuluvana</title>
+  <style>
+    body {margin:0; background:#0b3d91; color:white; font-family:Comic Sans MS; text-align:center; padding:20px;}
+    h1 {color:gold; text-shadow:3px 3px 10px black;}
+    input, button {font-size:30px; padding:12px; margin:10px; border-radius:15px; border:none;}
+    button {background:gold; color:#0b3d91;}
+    video {max-width:90%; border:12px solid gold; border-radius:25px; box-shadow:0 0 30px gold; margin:20px auto;}
+    #nimi {font-size:70px; color:gold; text-shadow:4px 4px 15px black; margin:20px;}
+    #soov {font-size:50px; color:white; text-shadow:3px 3px 12px black;}
+  </style>
+</head>
+<body>
+  <h1>Tere!</h1>
+  <p>Kirjuta oma nimi ja soov:</p>
+  <input id="nimiInput" placeholder="Nimi"><br><br>
+  <input id="soovInput" placeholder="Soov"><br><br>
+  <button onclick="näita()">Saada</button>
+  
+  <div id="videoDiv" style="display:none; margin-top:30px;">
+    <video controls autoplay loop>
+      <source src="https://drive.google.com/uc?export=download&id=1pKuXc4spAAbgbLCOga2VJ65lXrSyKhZ6" type="video/mp4">
+    </video>
+    <div id="nimi"></div>
+    <div id="soov"></div>
+    <p style="font-size:60px;">Ho-ho-ho! 🎄</p>
+  </div>
+
+  <script>
+    function näita() {
+      const nimi = document.getElementById('nimiInput').value || 'sõber';
+      const soov = document.getElementById('soovInput').value || 'maagiat';
+      document.getElementById('nimi').innerText = 'Tere, ' + nimi + '!';
+      document.getElementById('soov').innerText = 'Sinu "' + soov + '" soov on minu südames!';
+      document.getElementById('videoDiv').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
